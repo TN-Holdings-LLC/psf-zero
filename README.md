@@ -19,7 +19,8 @@
 PSF-Zero is a Qiskit-compatible compiler for IBM devices that builds a circuit by formula: no layout search, no
 routing search, and no choice by the day's error values. What it cannot build by formula it refuses with a reason.
 Every result below is given twice, as the benchmark custom would quote it and as someone running it on a device would
-need it; predictions are locked in git before each scored run, and losses are published next to wins.
+need it; predictions are locked in git before each scored run, and results that went against PSF-Zero are published next to
+the others.
 
 **What it is for, and what it is not.** PSF-Zero is not a general-purpose compiler: it refuses what it cannot build by
 formula. In exchange, the circuits it does build (chains, rings and lattices that embed in the device) are short and
@@ -38,8 +39,8 @@ On ibm_kingston, ring classifiers of n = 13-24 qubits (16 layers) were compiled 
 the day's error rates; each was told only which elements had failed. The device then measured how much of each
 circuit's noiseless output survived (λ).
 
-- **Benchmark number:** PSF-Zero's formula ring beat Qiskit level 2 at 11 of 12 sizes (1 tie, 0 losses), and the
-  zipper on the same qubits at 3 of 6 (3 ties, 0 losses).
+- **Benchmark number:** PSF-Zero's formula ring kept more signal than Qiskit level 2 at 11 of 12 sizes (1 not decided,
+  none less), and more than the zipper on the same qubits at 3 of 6 (3 not decided, none less).
 - **Device user's number:**
   - Without the map, Qiskit kept no usable signal at 8 of 12 sizes. Its circuits ran 22-108 µs, against 5.6-9.3 µs.
   - Given the day's map, a special condition run as a separate job at n = 20, Qiskit came within error of the formula
@@ -68,16 +69,16 @@ records). Records: TOQB `results/device-d6-2026-10-28` and `results/device-d5a-2
 
 | | what the benchmark custom quotes | what a device user should also know |
 | :--- | :--- | :--- |
-| Ising chains built by formula (real devices, 2026-10-12 to 14) | PSF-Zero's side won 19 of 23 pairs, fidelity ratio 1.21 (geometric mean) | worst pair 0.94; pairs repeat tests across three devices, so they are not independent |
+| Ising chains built by formula (real devices, 2026-10-12 to 14) | PSF-Zero's side higher in 19 of 23 pairs, fidelity ratio 1.21 (geometric mean) | worst pair 0.94; pairs repeat tests across three devices, so they are not independent |
 | Time-aware gate order (two pre-registered tests, two devices) | fidelity 1.17-1.51 x higher, 8 of 8 | the same gates, only reordered |
-| QAOA and Barabasi-Albert graphs, where placement decides | **lost**: 9 of 25 pairs, ratio 0.78 | left to search-based compilers; our losing data are published |
+| QAOA and Barabasi-Albert graphs, where placement decides | **lower**: higher in only 9 of 25 pairs, ratio 0.78 | left to search-based compilers; our data are published |
 | General circuits (880 Benchpress tests, release 2026-10-07.1) | about level with Qiskit level 2: 1.046 x its two-qubit gates | 3.5 x its compile time; out of scope since 2026-10-16.1 |
 | The zipper's CZ count | no cheaper schedule found: from every start layout for n = 4-10, from the minimum-length ones at n = 12, 14 | an exhaustive search, not a proof for every n ([TOQB](https://github.com/TN-Holdings-LLC/TOQB/tree/main/results/zipper-bound-2026-10-24)) |
-| A trained ring classifier, zipper (formula) against Qiskit (search), Paper 3 | a third fewer CZ, a quarter of the duration (336 against 506 CZ, 11.7 against 48.2 us at 16 layers) | the declared tests could not tell the two classifiers apart: no win either way |
-| Ring folded onto a device cycle against the zipper (declared matches on TOQB's twins, n = 13-18, 16 layers, four random models each) | WIN at every n on both twins; about half the zipper's two-qubit gates, shorter | on the twin of a real day's calibration (ibm_kingston, 2026-10-24) the lead is 1.07-1.28 x the zipper's signal at n = 13-17 (1.15-1.6 x fewer shots) and about even at 18 ([flow G](https://github.com/TN-Holdings-LLC/TOQB/tree/main/results/flow-g-2026-10-26)); an older snapshot's twin had shown 1.5-8.2 x, mostly its pessimism for the zipper ([flow F](https://github.com/TN-Holdings-LLC/TOQB/tree/main/results/flow-f-2026-10-26)) |
+| A trained ring classifier, zipper (formula) against Qiskit (search), Paper 3 | a third fewer CZ, a quarter of the duration (336 against 506 CZ, 11.7 against 48.2 us at 16 layers) | the declared tests could not tell the two classifiers apart: no difference either way |
+| Ring folded onto a device cycle against the zipper (declared matches on TOQB's twins, n = 13-18, 16 layers, four random models each) | higher at every n on both twins; about half the zipper's two-qubit gates, shorter | on the twin of a real day's calibration (ibm_kingston, 2026-10-24) the lead is 1.07-1.28 x the zipper's signal at n = 13-17 (1.15-1.6 x fewer shots) and about even at 18 ([flow G](https://github.com/TN-Holdings-LLC/TOQB/tree/main/results/flow-g-2026-10-26)); an older snapshot's twin had shown 1.5-8.2 x, mostly its pessimism for the zipper ([flow F](https://github.com/TN-Holdings-LLC/TOQB/tree/main/results/flow-f-2026-10-26)) |
 | The folded ring's first device jobs (2026-10-26, n = 13, 64 inputs x 250 shots, 7 s each) | kept its signal as each day's twin predicted: ibm_kingston 0.90 +- 0.12 against 0.77, ibm_fez 0.50 +- 0.10 against 0.59 | one job per device, one random model; coarse tests that rule out a large loss, not a difference of 0.1; no zipper on a device ([D1](https://github.com/TN-Holdings-LLC/TOQB/tree/main/results/device-d1-2026-10-26), [D2](https://github.com/TN-Holdings-LLC/TOQB/tree/main/results/device-d2-2026-10-26)) |
-| Folded ring against Qiskit's search (level 2 on the day's Target, the same twin and models, n = 13-16 and 18) | WIN on every model (20 of 20); 1.8-3.0 x fewer two-qubit gates, 5-10 x shorter | the rule kept 0.61-0.82 of the signal, Qiskit's circuits -0.05-0.64 (below 0.3 on 14 of 20 models); 1.6-57 x fewer shots where Qiskit's signal is positive; one Qiskit setting, twin only ([flow I](https://github.com/TN-Holdings-LLC/TOQB/tree/main/results/flow-i-2026-10-26)) |
-| Same classifiers, same qubits, only the schedule changed (n = 18, 20) | the rule against the zipper laid on the same qubits: WIN 4/4 at both n | the bare ring kept 1.44-1.81 x the zipper's signal, two holes 1.13-1.20 x; twin only ([flow K](https://github.com/TN-Holdings-LLC/TOQB/tree/main/results/flow-k-2026-10-27)) |
+| Folded ring against Qiskit's search (level 2 on the day's Target, the same twin and models, n = 13-16 and 18) | higher on every model (20 of 20); 1.8-3.0 x fewer two-qubit gates, 5-10 x shorter | the rule kept 0.61-0.82 of the signal, Qiskit's circuits -0.05-0.64 (below 0.3 on 14 of 20 models); 1.6-57 x fewer shots where Qiskit's signal is positive; one Qiskit setting, twin only ([flow I](https://github.com/TN-Holdings-LLC/TOQB/tree/main/results/flow-i-2026-10-26)) |
+| Same classifiers, same qubits, only the schedule changed (n = 18, 20) | the rule against the zipper laid on the same qubits: higher 4/4 at both n | the bare ring kept 1.44-1.81 x the zipper's signal, two holes 1.13-1.20 x; twin only ([flow K](https://github.com/TN-Holdings-LLC/TOQB/tree/main/results/flow-k-2026-10-27)) |
 | Larger rings (the rule alone, n = 20, 22, 24) | 320, 384, 384 two-qubit gates (the zipper's: 736, 816, 896) | kept 0.78-0.86, 0.75-0.84, 0.81-0.83 of the signal; on one 20-cycle two pendants kept nearly what the bare ring kept and more than two holes (0.61-0.68); twin only ([flow J](https://github.com/TN-Holdings-LLC/TOQB/tree/main/results/flow-j-2026-10-27)) |
 | One hardware job, ibm_kingston, 2026-10-24 | the zipper's circuits followed a twin of that day's calibration: scale 1.00, correlation 0.98 | one job, 90 points of one label; Qiskit's circuits in the same job lost most of their signal and came out inverted, cause not found |
 
@@ -150,13 +151,13 @@ Declared 2026-10-14 after pooling every compiled pair run on a real device betwe
 four runs, three devices (ibm_kingston, ibm_marrakesh, ibm_fez); the pooling was done after the fact
 ([Addendum 488](docs/findings/spare-qubit-cliff-combined-450.md)).
 
-| | pairs | PSF-Zero's side won | F ratio (geometric mean) |
+| | pairs | PSF-Zero's side higher | F ratio (geometric mean) |
 | :--- | :---: | :---: | :---: |
 | Ising chains, built by formula | 23 | 19 | **1.21** (worst 0.94) |
 | QAOA and Barabasi-Albert, compiler choices only | 25 | 9 | **0.78** |
 | QAOA and Barabasi-Albert, with the device's native rzz | 6 | 5 | 1.56 |
 
-- **Where the formula applies, PSF-Zero wins**; elsewhere placement decides the result, and placement needs search or
+- **Where the formula applies, PSF-Zero's numbers are higher**; elsewhere placement decides the result, and placement needs search or
   calibration, which PSF-Zero does not use by design.
 - **So it competes only where it can build by formula:** chains, rings and lattices on the device, and the device's
   native fractional gates. Since 2026-10-16.1 everything else is refused rather than handed to Qiskit.
@@ -170,7 +171,7 @@ four runs, three devices (ibm_kingston, ibm_marrakesh, ibm_fez); the pooling was
   pre-registered, Addenda 407-408), release 2026-10-07.1 used 1.046 times Qiskit level 2's two-qubit gates (95%
   interval 1.037-1.055; fewer on 117, as many on 314, more on 446), at a median 3.5 times its compile time; Hamiltonian
   simulation was the weakest (1.06-1.09). These circuits are out of scope since 2026-10-16.1.
-- **Placement-decided families** (QAOA, Barabasi-Albert): lost on real devices, as in the Scope table.
+- **Placement-decided families** (QAOA, Barabasi-Albert): lower on real devices, as in the Scope table.
 - **Depth against TKET:** the earlier two-qubit synthesis `compile()` reached depth 9 where TKET's
   `FullPeepholeOptimise` reached 7, at 150-270 times its speed. We know no way to close that without searching.
 - **Without the device**, no call can avoid failed elements: in BP-FINAL the default call, which did not read the
