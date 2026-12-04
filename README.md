@@ -284,6 +284,13 @@ and want a second opinion, send a representative circuit (or a sanitized equival
 (under NDA first, if the circuit itself is sensitive), and we will run it and report results directly. No commitment
 is implied on either side.
 
+## Contact
+
+- Proofs of concept are handled in psf-verify, with its forms: [ask for a POC](https://github.com/TN-Holdings-LLC/psf-verify/issues/new?template=poc_request.yml) or
+  [send a POC result](https://github.com/TN-Holdings-LLC/psf-verify/issues/new?template=poc_result.yml) (public issues; a result is recounted automatically and answered in a comment).
+- Questions and comments on psf-zero: an issue at https://github.com/TN-Holdings-LLC/psf-zero/issues. Issues are public.
+- Confidential matters: see "Working with us" above.
+
 ## Citation
 
 ```bibtex

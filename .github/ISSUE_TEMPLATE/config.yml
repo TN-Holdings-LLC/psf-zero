@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: POC result
+    url: https://github.com/TN-Holdings-LLC/psf-verify/issues/new?template=poc_result.yml
+    about: Send the report.json of a proof of concept; psf-verify recounts it automatically (a public issue there).
+  - name: POC request
+    url: https://github.com/TN-Holdings-LLC/psf-verify/issues/new?template=poc_request.yml
+    about: Ask for a proof of concept on your own circuits (a public issue in psf-verify).
+  - name: Confidential matters
+    url: mailto:love.os.architect@proton.me
+    about: Confidential circuits or results, a company's name, a non-disclosure agreement, a licence, a contract.
