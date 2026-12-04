@@ -3,18 +3,7 @@
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![Qiskit Ecosystem](https://img.shields.io/badge/Qiskit-Ecosystem-purple.svg)](https://github.com/qiskit/ecosystem)
-[![Rust Core](https://img.shields.io/badge/Core-Rust_Native-E34F26.svg?logo=rust&logoColor=white)](https://www.rust-lang.org/)
-[![PyO3 Binding](https://img.shields.io/badge/FFI-PyO3-blue.svg)](https://pyo3.rs/)
-[![DOI (Paper 1)](https://zenodo.org/badge/DOI/10.5281/zenodo.22977930.svg)](https://doi.org/10.5281/zenodo.22977930)
-[![DOI (Paper 2)](https://zenodo.org/badge/DOI/10.5281/zenodo.22978090.svg)](https://doi.org/10.5281/zenodo.22978090)
-[![DOI (Paper 3)](https://zenodo.org/badge/DOI/10.5281/zenodo.23826596.svg)](https://doi.org/10.5281/zenodo.23826596)
-[![DOI (Paper 4)](https://zenodo.org/badge/DOI/10.5281/zenodo.23826764.svg)](https://doi.org/10.5281/zenodo.23826764)
-[![DOI (Paper 5)](https://zenodo.org/badge/DOI/10.5281/zenodo.23827536.svg)](https://doi.org/10.5281/zenodo.23827536)
-[![DOI (Paper 6)](https://zenodo.org/badge/DOI/10.5281/zenodo.23883938.svg)](https://doi.org/10.5281/zenodo.23883938)
-[![DOI (Paper 7)](https://zenodo.org/badge/DOI/10.5281/zenodo.24046673.svg)](https://doi.org/10.5281/zenodo.24046673)
-[![DOI (Paper 8)](https://zenodo.org/badge/DOI/10.5281/zenodo.24136512.svg)](https://doi.org/10.5281/zenodo.24136512)
-[![DOI (Paper 9)](https://zenodo.org/badge/DOI/10.5281/zenodo.24278888.svg)](https://doi.org/10.5281/zenodo.24278888)
-[![DOI (Paper 10)](https://zenodo.org/badge/DOI/10.5281/zenodo.24367001.svg)](https://doi.org/10.5281/zenodo.24367001)
+[![DOI (latest paper, Paper 12)](https://zenodo.org/badge/DOI/10.5281/zenodo.24746946.svg)](https://doi.org/10.5281/zenodo.24746946)
 
 PSF-Zero is a Qiskit-compatible compiler for IBM devices that builds a circuit by formula: no layout search, no
 routing search, and no choice by the day's error values. What it cannot build by formula it refuses with a reason.
@@ -279,6 +268,14 @@ CX-basis synthesis returns wrong circuits near a boundary ([Qiskit #17057](https
   measure in the middle and act on the result at once, judged against a correction ceiling no later correction of the
   uncontrolled circuit can pass, on four nights with 57 declared predictions (37 held, 20 failed); with psf-os 0.2.0
   ([DOI: 10.5281/zenodo.24367846](https://doi.org/10.5281/zenodo.24367846)). Records: [psf-os-lab-notebook](https://github.com/TN-Holdings-LLC/psf-os-lab-notebook).
+- **Paper 11 — Where a Qubit Waits: Rules for Real-Time Control from Declared Device Tests on IBM Heron**
+  ([DOI: 10.5281/zenodo.24496368](https://doi.org/10.5281/zenodo.24496368), version 1, 2026-11-24). Records:
+  [psf-os-lab-notebook](https://github.com/TN-Holdings-LLC/psf-os-lab-notebook).
+- **Paper 12 — Rulers Inside the Circuit: What Raw Quantum Dynamics Carries, and What It Leaves, on IBM Heron**
+  ([DOI: 10.5281/zenodo.24746946](https://doi.org/10.5281/zenodo.24746946), version 1, 2026-12-02). Records:
+  [psf-os-lab-notebook](https://github.com/TN-Holdings-LLC/psf-os-lab-notebook).
+- **Synthesis — What a User-Side Layer Can Know Without the Calibration Map: Declared Tests on IBM Heron Devices, 2026**
+  ([DOI: 10.5281/zenodo.24641066](https://doi.org/10.5281/zenodo.24641066), version 1, 2026-11-29).
 - [**Technical overview slides**](docs/papers/psf_zero_technical_overview.pptx) (8 slides).
 
 ## How these numbers were produced

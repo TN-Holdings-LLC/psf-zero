@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.8"
 license = {text = "AGPL-3.0-or-later"}
 authors = [
-    {name = "The Architect", email = "contact.love.os.architect@proton.me"}
+    {name = "The Architect", email = "love.os.architect@proton.me"}
 ]
 keywords = ["qiskit", "quantum-control", "manifold-optimization", "error-mitigation", "unitary-synthesis"]
 dependencies = [
