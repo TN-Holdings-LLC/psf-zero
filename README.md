@@ -21,6 +21,13 @@ routing search, and no choice by the day's error values. What it cannot build by
 Every result below is given twice, as the benchmark custom would quote it and as someone running it on a device would
 need it; predictions are locked in git before each scored run, and losses are published next to wins.
 
+**What it is for, and what it is not.** PSF-Zero is not a general-purpose compiler: it refuses what it cannot build by
+formula. In exchange, the circuits it does build (chains, rings and lattices that embed in the device) are short and
+need no calibration map. On ibm_kingston, ring classifiers of 13-24 qubits ran 5.6-9.3 µs against Qiskit's 22-108 µs,
+and without the map Qiskit kept no usable signal at 8 of 12 sizes (given the day's map, Qiskit came within error at
+n = 20). On general circuits it is about level with Qiskit level 2, and on QAOA over Barabási-Albert graphs it is lower
+(higher in 9 of 25 pairs).
+
 Which version of each part is current, and where it is: [`CURRENT.md`](CURRENT.md).
 
 ## Headline: on the device, without the calibration map (2026-10-28)
