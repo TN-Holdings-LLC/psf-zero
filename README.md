@@ -108,15 +108,32 @@ and dated notice, newest first: [`docs/RELEASES.md`](docs/RELEASES.md). The chan
 git clone https://github.com/TN-Holdings-LLC/psf-zero.git
 cd psf-zero
 pip install -e .            # the Python package (psf_compile.py), numpy, scipy, networkx, qiskit==2.5.2
-maturin develop --release   # the Rust core (src/lib.rs, psf_zero_core) -- must run LAST
 cargo build --release --manifest-path rust/psfz/Cargo.toml      # psfz: chains and rings in Rust (optional)
 cargo build --release --manifest-path rust/psfbind/Cargo.toml   # psfbind ring r3: needed by the AI front end (a25, a26)
-python benchmarks/check_core_build.py   # prints RESULT: OK if the core has every function the Python code calls
+```
+
+With psfz built, the default `compile_for_hardware` call compiles one-chain and even-ring circuits with psfz's closed
+forms (item 105; never longer than without it); without it, the call takes the release's own path for them.
+
+**Optional: the frozen two-qubit core** (only for the frozen `compile()` of release 2026-10-14.1; the current
+`psf_compile` 2026-10-18.1 does not call it):
+
+```bash
+maturin develop --release   # the Rust core (src/lib.rs, psf_zero_core), frozen with release 2026-10-14.1 -- after pip install -e .
+python benchmarks/check_core_build.py   # prints RESULT: OK if the core has every function the frozen compile() calls
 ```
 
 The order matters: with both `Cargo.toml` and `pyproject.toml` in one folder, running `maturin develop` first builds
 the wrong package, and `pip install -e .` after it undoes the core. Needs a Rust toolchain
-([rustup.rs](https://rustup.rs)) and `maturin`.
+([rustup.rs](https://rustup.rs)) and `maturin`. The core uses pyo3 0.19, which is kept as it is: on newer Python set
+`PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1` before `maturin develop`.
+
+> **Update (2026-12-04): the Rust core is optional.** Until 2026-12-04 this section listed
+> `maturin develop --release   # the Rust core (src/lib.rs, psf_zero_core) -- must run LAST` as a required step. The
+> current `psf_compile` 2026-10-18.1 does not call `psf_zero_core` (no reference to it in `psf_compile.py`; a profile
+> of 20 compiles made no call to it, checked 2026-12-04); only the frozen `compile()` of release 2026-10-14.1 does.
+> The core is frozen with that release and is no longer part of the default install. psfz (`rust/psfz/`) is a
+> separate program and is not affected.
 
 ## Quick start
 
@@ -188,6 +205,9 @@ ibm_fez the same fidelity as Qiskit level 3 (0.0919 +- 0.0016 against 0.0925 +- 
 compile time. Worst infidelity 1.1e-15 over 500 Haar-random SU(4)
 ([`core-verification.md`](docs/findings/core-verification.md)). It is not in the current release; use
 [`patches/psf_compile_release_2026-10-14.1/psf_compile.py`](patches/psf_compile_release_2026-10-14.1/psf_compile.py).
+
+> **Update (2026-12-04).** The 2.5-5 times above are release 2026-10-14.1's `compile()`, not the current release's;
+> `benchmarks/test_cumulative_compile_time.py` also measures that frozen `compile()`.
 
 ## A finding that is not about PSF-Zero: the coupling-map cliff
 
