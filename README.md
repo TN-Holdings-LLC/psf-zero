@@ -104,6 +104,11 @@ cargo build --release --manifest-path rust/psfbind/Cargo.toml   # psfbind ring r
 With psfz built, the default `compile_for_hardware` call compiles one-chain and even-ring circuits with psfz's closed
 forms (item 105; never longer than without it); without it, the call takes the release's own path for them.
 
+> **Update (2026-12-07): on short inputs, psfz can make the compile slower.** For short inputs the time to call psfz
+> is larger than the time it saves. Measured: on 2026-12-04 (a Linux POD), chains took 45-62 ms with psfz against
+> 10-14 ms without it; on 2026-12-07 (a Windows PC), 45-100 ms against 10-17 ms. This is compile time only and is a
+> separate matter from the output: the circuit psfz returns is never longer than without it (item 105).
+
 **Optional: the frozen two-qubit core** (only for the frozen `compile()` of release 2026-10-14.1; the current
 `psf_compile` 2026-10-18.1 does not call it):
 
