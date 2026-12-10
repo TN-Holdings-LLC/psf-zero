@@ -68,7 +68,7 @@ By leveraging an exact analytical **Cartan (KAK) decomposition** and strictly en
 
 To prove the superiority of the R=0 architecture, we conduct an end-to-end benchmark on real quantum hardware (127-qubit Eagle r3) inside `02_real_device_benchmark_v2.ipynb`. 
 
-[02_real_device_benchmark_v2.ipynb](https://github.com/love-os-architect/psf-zero/blob/main/notebooks/02_real_device_benchmark_v2.ipynb)
+[02_real_device_benchmark_v2.ipynb](https://github.com/TN-Holdings-LLC/psf-zero/blob/main/notebooks/02_real_device_benchmark_v2.ipynb)
 
 Targeting a chemically relevant `XXPlusYYGate` (a critical component in Trotterized Hubbard models):
 *   **The Result:** While default transpilers rely on unoptimized heuristic routing—leading to higher circuit depth and entangling gate bloat—**PSF-Zero deterministically synthesizes the absolute minimum depth circuit with zero optimization overhead.**
@@ -131,7 +131,7 @@ print(optimized_qc.draw())
 
 PSF-Zero effectively solves the trade-off between Gate Fidelity ($F_{avg}$) and Control Dissipation. Check the included Jupyter Notebook (`01_psf_gate_calibration.ipynb`) to visualize the learning curve and convergence properties of the `PSFHybridSynthesizer`.
 
-[psf_synthesis.py](https://github.com/love-os-architect/psf-zero/blob/main/psf_synthesis.py)
+[psf_synthesis.py](https://github.com/TN-Holdings-LLC/psf-zero/blob/main/psf_synthesis.py)
 
 
 
@@ -503,7 +503,7 @@ Furthermore, this native core entirely bypasses heavy linear algebra libraries (
 ### 1. The Native Core (`lib.rs`)
 By explicitly defining the analytical solutions for $R_x, R_y, R_z$ and the $R_{zz}$ entangler, the execution time approaches the theoretical hardware limit.
 
-👉 [lib.rs](https://github.com/love-os-architect/psf-zero/blob/main/lib.rs)
+👉 [lib.rs](https://github.com/TN-Holdings-LLC/psf-zero/blob/main/lib.rs)
 
 ### 2. Python Integration
 The transition from the Python execution to the Rust native core requires zero architectural changes for the user. It is a seamless, one-line drop-in replacement:
@@ -576,7 +576,7 @@ PSF-Zero for Qiskit is the first major milestone of the "Frictionless (R=0) Arch
 **Join the ongoing architectural development and follow the PennyLane integration progress here:**
 
 
-👉 [whitepaper.md](https://github.com/love-os-architect/psf-zero/blob/main/whitepaper.md)
+👉 [whitepaper.md](https://github.com/TN-Holdings-LLC/psf-zero/blob/main/whitepaper.md)
 
 
 ## The Quantum AI Kernel: PennyLane Native Integration
@@ -644,8 +644,3 @@ $$
 *(Example: 1 / 0 := (0,1),2 / 0 := (0,2))*
 
 In the context of quantum control and PSF-Zero, this operation represents the projection of an arbitrary, noisy physical state onto the canonical geometric axis (e.g., the Weyl Chamber). **It must not be interpreted as an arithmetic division.** It is a geometric command: intercepting a state before it diverges and projecting it safely onto the correct topological manifold.
-
-
----
-### 🌌 The Geometric Philosophy
-*The mathematical architecture of PSF-Zero (The `/0` clamp and $S^3$ synchronization) is derived from a broader structural isomorphism linking thermodynamic entropy, quantum decoherence, and systemic topology. For the complete theoretical manifesto and physical proofs, visit the core architecture repository: [Love-OS: The Final Theory](https://github.com/TN-Holdings-LLC/README).*

@@ -6,12 +6,8 @@ class R0_GeometricPreconditioner(nn.Module):
     """
     R0 Geometric Preconditioner — Final Production Version
 
-    This layer embodies the core physical principle of Love-OS:
-    "R → 0" (Zero Resistance / Superconductivity)
-
-    It softly enforces geometric stability on any input tensor
-    while preserving features — exactly like the "じわーっと波" 
-    experienced in your 10-year prostate practice.
+    It softly enforces geometric stability on any input tensor while preserving features
+    ("R -> 0": a bound that approaches zero resistance).
     """
 
     def __init__(

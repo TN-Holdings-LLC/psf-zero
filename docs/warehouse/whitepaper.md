@@ -1,12 +1,11 @@
 # Geometric Activation Bounding for Quantum Machine Learning and Error Mitigation
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Status: Proven](https://img.shields.io/badge/Status-Q.E.D.-blueviolet.svg)]()
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Qiskit Compatible](https://img.shields.io/badge/Qiskit-Compatible-6929C4.svg)](https://qiskit.org/)
 [![PennyLane Ready](https://img.shields.io/badge/PennyLane-Ready-00D1B2.svg)](https://pennylane.ai/)
 
-**Author:** love-os-architect  
+**Author:** TN Holdings  
 **Project:** psf-zero  
 **Ecosystem Integrations:** IBM Quantum / Qiskit Community (`psf-zero-qiskit`)  
 
@@ -83,9 +82,9 @@ Instead of applying a static geometric correction, the classical post-processing
 By converting physical noise into a learnable low-dimensional drift, the classical post-processor asymptotically suppresses the hardware-induced errors. While irreducible quantum noise (e.g., shot noise) remains at the theoretical limit, the directional hardware drift is actively canceled, drastically improving the signal-to-noise ratio without exponentially scaling the sampling overhead.
 
 
-[qiskit_gpcl_drift_learner.py](https://github.com/love-os-architect/psf-zero/blob/main/qiskit_gpcl_drift_learner.py)
+[qiskit_gpcl_drift_learner.py](qiskit_gpcl_drift_learner.py)
 
-[examples/geometric_noise_learner.py](https://github.com/love-os-architect/psf-zero/blob/main/examples/geometric_noise_learner.py)
+[examples/geometric_noise_learner.py](https://github.com/TN-Holdings-LLC/psf-zero/blob/main/examples/geometric_noise_learner.py)
 
 
 ---
