@@ -281,7 +281,7 @@ CX-basis synthesis returns wrong circuits near a boundary ([Qiskit #17057](https
   [psf-os-lab-notebook](https://github.com/TN-Holdings-LLC/psf-os-lab-notebook).
 - **Synthesis — What a User-Side Layer Can Know Without the Calibration Map: Declared Tests on IBM Heron Devices, 2026**
   ([DOI: 10.5281/zenodo.24641066](https://doi.org/10.5281/zenodo.24641066), version 1, 2026-11-29).
-- [**Technical overview slides**](docs/papers/psf_zero_technical_overview.pptx) (8 slides).
+- [**Technical overview slides**](POC/v1_2026-09/psf_zero_technical_overview.pdf) (8 slides, September 2026).
 
 ## How these numbers were produced
 
